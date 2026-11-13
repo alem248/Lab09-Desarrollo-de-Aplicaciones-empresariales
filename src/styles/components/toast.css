@@ -1,0 +1,13 @@
+.toast {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 10;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  background: #24253e;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 36px #0006;
+}

@@ -1,11 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
-import movies from './data/movies'
+import { useEffect, useState } from 'react'
+import sourceMovies from './data/movies'
 import Header from './components/Header/Header'
 import Hero from './components/Hero/Hero'
 import MovieList from './components/MovieList/MovieList'
 import Footer from './components/Footer/Footer'
+import PremiereSection from './components/PremiereSection/PremiereSection'
+import Toast from './components/Toast/Toast'
+import { adaptMovie } from './adapters/movieAdapter'
+import useDebounce from './hooks/useDebounce'
+import useWindowSize from './hooks/useWindowSize'
 
-const RETARDO = 300 // ms que espera antes de filtrar
+const movies = sourceMovies.map(adaptMovie)
 const CLAVE_FAVORITAS = 'cinemax:favoritas'
 
 // Paso 10: lee las favoritas guardadas. Devuelve [] si no hay nada, si el
@@ -40,53 +45,37 @@ function App() {
   // Paso 6: texto del buscador. Vive en App porque lo escribe Hero (banner)
   // y lo lee MovieList para filtrar: estado elevado al ancestro común.
   const [query, setQuery] = useState('')
-
-  // Paso 7: copia con retardo del texto. Es la que realmente usa el filtro,
-  // así cada pulsación solo repinta el input y no recorre la cartelera.
-  const [debouncedQuery, setDebouncedQuery] = useState('')
-  const timerRef = useRef(null)
-
-  useEffect(() => {
-    console.info(`[MovieSearch] pulsación → "${query}"`)
-
-    timerRef.current = setTimeout(() => {
-      console.info(`[Filtro] se aplica con "${query}"`)
-      setDebouncedQuery(query)
-    }, RETARDO)
-
-    return () => clearTimeout(timerRef.current)
-  }, [query])
+  const [debouncedQuery, applySearchNow] = useDebounce(query, 300)
+  const { width } = useWindowSize()
+  const [toast, setToast] = useState('')
 
   const toggleFavorite = (movieId) => {
+    const movie = movies.find((item) => item.id === movieId)
+    const wasFavorite = favorites.includes(movieId)
     setFavorites((current) =>
       current.includes(movieId)
         ? current.filter((id) => id !== movieId)
         : [...current, movieId],
     )
+    setToast(wasFavorite ? `${movie?.titulo} se quitó de favoritas` : `${movie?.titulo} se añadió a favoritas`)
   }
 
   // Limpiar no debe esperar al retardo: borra el texto y el resultado al instante.
   const clearQuery = () => {
-    clearTimeout(timerRef.current)
     setQuery('')
-    setDebouncedQuery('')
-  }
-
-  // Llamada a la acción del banner: no espera al retardo y filtra ya mismo.
-  const applySearchNow = () => {
-    clearTimeout(timerRef.current)
-    setDebouncedQuery(query)
   }
 
   return (
     <>
-      <Header />
+      <Header favoriteCount={favorites.length} />
       <main className="main container">
+        <PremiereSection />
         <Hero
           featuredMovie={movies[0]}
           query={query}
           onQueryChange={setQuery}
           onSearch={applySearchNow}
+          onClearFilters={clearQuery}
         />
         <MovieList
           movies={movies}
@@ -94,9 +83,11 @@ function App() {
           favorites={favorites}
           onToggleFavorite={toggleFavorite}
           onClearQuery={clearQuery}
+          columns={width < 560 ? 1 : width < 850 ? 2 : width < 1160 ? 3 : 4}
         />
       </main>
       <Footer />
+      <Toast message={toast} onClose={() => setToast('')} />
     </>
   )
 }

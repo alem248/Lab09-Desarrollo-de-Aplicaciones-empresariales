@@ -1,6 +1,6 @@
 import cinema from '../../data/cinema'
 
-function Header() {
+function Header({ favoriteCount = 0 }) {
   return (
     <header className="header">
       <div className="header__inner container">
@@ -8,6 +8,7 @@ function Header() {
           Cine<span>Max</span>
         </a>
         <nav className="header__nav" aria-label="Principal">
+          <span className="header__favorites" aria-live="polite">Favoritas: {favoriteCount}</span>
           <ul>
             {cinema.navegacion.map((item) => (
               <li key={item.href}>

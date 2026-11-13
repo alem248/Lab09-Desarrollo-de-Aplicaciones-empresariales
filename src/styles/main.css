@@ -11,5 +11,7 @@
 @import './components/movie-list.css';
 @import './components/button.css';
 @import './components/movie-card.css';
+@import './components/premieres.css';
+@import './components/toast.css';
 /* Al final: gana a las clases de componente en empates de especificidad */
 @import './base/utilities.css';

@@ -7,7 +7,8 @@
   --color-muted: #a0a0b8;
   --color-border: #2c2d4a;
 
-  --font-base: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-base: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;

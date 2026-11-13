@@ -1,7 +1,7 @@
 import MovieCard from '../MovieCard/MovieCard'
 import Button from '../Button/Button'
 
-function MovieList({ movies: moviesProp, query, favorites, onToggleFavorite, onClearQuery }) {
+function MovieList({ movies: moviesProp, query, favorites, onToggleFavorite, onClearQuery, columns = 3 }) {
   const texto = query.trim().toLowerCase()
   const filtradas =
     texto === ''
@@ -27,7 +27,7 @@ function MovieList({ movies: moviesProp, query, favorites, onToggleFavorite, onC
   }
 
   return (
-    <ul className="movie-list">
+      <ul className="movie-list" style={{ '--movie-columns': columns }}>
       {filtradas.map((movie) => (
         <li key={movie.id}>
           <MovieCard

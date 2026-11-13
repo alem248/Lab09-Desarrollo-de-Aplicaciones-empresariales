@@ -50,6 +50,10 @@
   flex: 1;
 }
 
+.hero__search .button {
+  flex: none;
+}
+
 @media (max-width: 700px) {
   .hero {
     grid-template-columns: 1fr;
@@ -57,5 +61,14 @@
 
   .hero__image {
     height: 220px;
+  }
+
+  .hero__search {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .hero__search .movie-search {
+    flex-basis: 100%;
   }
 }

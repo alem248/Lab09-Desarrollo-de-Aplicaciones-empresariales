@@ -1,7 +1,7 @@
 import Button from '../Button/Button'
 import MovieSearch from '../MovieSearch/MovieSearch'
 
-function Hero({ featuredMovie, query, onQueryChange, onSearch }) {
+function Hero({ featuredMovie, query, onQueryChange, onSearch, onClearFilters }) {
   return (
     <section className="hero">
       <img
@@ -23,6 +23,9 @@ function Hero({ featuredMovie, query, onQueryChange, onSearch }) {
           <MovieSearch value={query} onChange={onQueryChange} />
           <Button type="submit" variant="primary">
             Buscar
+          </Button>
+          <Button type="button" variant="secondary" onClick={onClearFilters}>
+            Limpiar filtros
           </Button>
         </form>
       </div>
